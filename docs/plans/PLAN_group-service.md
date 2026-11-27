@@ -341,6 +341,7 @@ UI 코드에는 억지로 커버리지 숫자를 두지 않는다.
 Supabase 접근 토큰이 만료돼서 원격 설정은 Claude가 바꿀 수 없다. 한 번에 2~3단계씩 안내한다.
 - [ ] 9.1 Supabase 대시보드 → Authentication → URL Configuration: Site URL `https://studymate27.github.io/`, Redirect URL `https://studymate27.github.io/**` 추가 (`…/app/**`은 삭제)
 - [ ] 9.2 Google Cloud Console에서 OAuth 클라이언트 생성 (승인된 리디렉션 URI = Supabase의 `https://fkwqaedrqtaohreiweco.supabase.co/auth/v1/callback`) → Supabase Auth → Google에 ID·Secret 등록
+  - 2026-11-27: 구글 OAuth는 사용자의 가족 회사 Google Workspace 조직(`crazyupinc.com`) 아래 프로젝트 `studymate`로 만들기로 함 (사용자 결정). 동의 화면은 반드시 **외부(External)** + **게시(프로덕션)**. 나중에 개인 계정으로 옮길 때는 새 OAuth 클라이언트를 만들어 Supabase의 Client ID·Secret만 바꾸면 됨 (기존 사용자 계정·기록 유지)
 - [ ] 9.3 예전 30일짜리 Supabase 접근 토큰 삭제 (계정 설정 → Access Tokens)
 - [ ] 9.4 사용자 테스트 체크리스트: 구글 로그인, 카톡에서 초대 링크 열기, 친구 계정으로 가입, 휴대폰에서 장부 조작
 
