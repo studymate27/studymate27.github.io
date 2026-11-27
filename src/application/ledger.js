@@ -112,6 +112,9 @@ export function buildLedger({ group, members, records, payments, targets, monday
                     settled: fineState.settledThroughTarget,
                     paidThisWeek: memberPayments.some(p => p.settled_through_week === mondayKey),
                     overdue: weekEnded && amount < 0,
+                    // 읽기 전용 표시: 실제 납부 기록이 있을 때만 정산 완료 (벌금 0원인 것과 구분)
+                    status: memberPayments.some(p => p.settled_through_week >= mondayKey) ? "paid"
+                        : weekEnded && amount < 0 ? "unpaid" : "",
                 },
             };
         });

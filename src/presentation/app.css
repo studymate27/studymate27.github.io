@@ -466,8 +466,10 @@
     font-weight: 600;
 }
 
-.fine-status.is-paid {
-    color: var(--success);
+.fine-status.is-paid,
+.fine-summary .fine-status.is-paid {
+    /* theme.css의 .fine-summary span(빨강)보다 우선 */
+    color: var(--success) !important;
 }
 
 .toast {

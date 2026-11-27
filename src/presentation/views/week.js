@@ -41,7 +41,7 @@ function card(row, ledger, group) {
     const paidButton = ledger.canMarkPaid
         ? `<button type="button" class="fine-paid-button ${row.fine.settled ? "is-paid" : row.fine.overdue ? "is-overdue" : "is-open"} ${row.fine.paidThisWeek ? "is-current-paid" : ""}"
                data-action="paid" data-user="${row.userId}" aria-pressed="${row.fine.paidThisWeek}">입금</button>`
-        : `<span class="fine-status ${row.fine.settled ? "is-paid" : ""}">${row.fine.settled ? "정산 완료" : ledger.weekEnded && row.fine.amount < 0 ? "미입금" : ""}</span>`;
+        : `<span class="fine-status ${row.fine.status === "paid" ? "is-paid" : ""}">${{ paid: "정산 완료", unpaid: "미입금" }[row.fine.status] ?? ""}</span>`;
 
     return `
         <section class="friend-card ledger-row">

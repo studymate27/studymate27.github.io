@@ -12,12 +12,14 @@
     "coverage": "vitest run --coverage",
     "test:db": "vitest run --config vitest.db.config.js",
     "db:start": "supabase start -x studio,imgproxy,storage-api,edge-runtime,logflare,vector,realtime,postgres-meta,supavisor",
-    "db:reset": "supabase db reset"
+    "db:reset": "supabase db reset",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.3",
     "@vitest/coverage-v8": "^4.1.11",
     "supabase": "^2.120.0",

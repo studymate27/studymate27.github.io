@@ -114,6 +114,20 @@ describe("buildLedger", () => {
             records: [rec("b", "2026-10-05", { study_done: false })],
             payments: [{ user_id: "b", settled_through_week: "2026-10-05" }],
         });
-        expect(ledger.rows[1].fine).toMatchObject({ settled: true, paidThisWeek: true, amount: 0 });
+        expect(ledger.rows[1].fine).toMatchObject({ settled: true, paidThisWeek: true, amount: 0, status: "paid" });
+    });
+
+    it("정산 표시: 납부 기록이 있을 때만 '정산 완료', 주가 끝나고 벌금이 남으면 '미입금', 그 외엔 표시 없음", () => {
+        const sundayEvening = new Date(2026, 9, 11, 18, 0);
+        const midWeek = buildLedger({ ...base, records: [rec("b", "2026-10-05", { study_done: false })] });
+        expect(midWeek.rows[0].fine).toMatchObject({ amount: 0, status: "" }); // 벌금 0원이어도 '정산 완료' 아님
+        expect(midWeek.rows[1].fine.status).toBe("");
+
+        const ended = buildLedger({ ...base, now: sundayEvening, today: sundayEvening, records: [rec("b", "2026-10-05", { study_done: false })] });
+        expect(ended.rows[0].fine.status).toBe("");
+        expect(ended.rows[1].fine.status).toBe("unpaid");
+
+        const paidLater = buildLedger({ ...base, records: [], payments: [{ user_id: "b", settled_through_week: "2026-10-12" }] });
+        expect(paidLater.rows[1].fine.status).toBe("paid");
     });
 });

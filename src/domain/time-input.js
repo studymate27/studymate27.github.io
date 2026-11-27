@@ -32,9 +32,11 @@ export function normalizeTimeText(value) {
 export function formatTimeTyping(value) {
     const digits = String(value || "").replace(/[^\d]/g, "").slice(0, 4);
     if (digits.length <= 1) return digits;
-    const hour = Math.min(23, Number(digits.slice(0, 2)));
-    if (digits.length === 2) return String(hour).padStart(2, "0");
-    const minuteDigits = digits.slice(2);
+    // 9 → 93 처럼 시가 될 수 없는 두 자리(24 이상)면 첫 자리만 시로 본다 (93 → 09:3)
+    const hourLength = Number(digits.slice(0, 2)) > 23 ? 1 : 2;
+    const hour = Number(digits.slice(0, hourLength));
+    if (digits.length === hourLength) return String(hour).padStart(2, "0");
+    const minuteDigits = digits.slice(hourLength, hourLength + 2);
     const minute = Math.min(59, Number(minuteDigits.padEnd(2, "0")));
     const minuteText = minuteDigits.length === 1
         ? Number(minuteDigits) > 5 ? "59" : minuteDigits
