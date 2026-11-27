@@ -39,7 +39,7 @@ function markRow(row, kind, label) {
 
 function card(row, ledger, group) {
     const paidButton = ledger.canMarkPaid
-        ? `<button type="button" class="fine-paid-button ${row.fine.settled ? "is-paid" : row.fine.overdue ? "is-overdue" : "is-open"} ${row.fine.paidThisWeek ? "is-current-paid" : ""}"
+        ? `<button type="button" class="fine-paid-button ${row.fine.status === "paid" ? "is-paid" : row.fine.overdue ? "is-overdue" : "is-open"} ${row.fine.paidThisWeek ? "is-current-paid" : ""}"
                data-action="paid" data-user="${row.userId}" aria-pressed="${row.fine.paidThisWeek}">입금</button>`
         : `<span class="fine-status ${row.fine.status === "paid" ? "is-paid" : ""}">${{ paid: "정산 완료", unpaid: "미입금" }[row.fine.status] ?? ""}</span>`;
 
@@ -74,7 +74,7 @@ function card(row, ledger, group) {
                 </div>
             </div>
             <div class="ledger-row-foot">
-                <div class="fine-summary ${row.fine.tone} ${row.fine.settled ? "is-paid" : ""}">
+                <div class="fine-summary ${row.fine.tone} ${row.fine.status === "paid" ? "is-paid" : ""}">
                     ${paidButton}
                     <span class="fine-amount">${row.fine.display}</span>
                 </div>

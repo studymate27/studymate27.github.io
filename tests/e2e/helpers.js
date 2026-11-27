@@ -57,3 +57,19 @@ export async function screens(page, name) {
     await page.screenshot({ path: `test-results/screens/${name}-desktop.png`, fullPage: true });
     await page.setViewportSize(size);
 }
+
+/** 로컬 DB에 SQL을 직접 실행 (권한 규칙을 거치지 않는 테스트 준비용) */
+export function sql(query) {
+    return execSync(`docker exec -i supabase_db_studymate-groups psql -U postgres -d postgres -tA -v ON_ERROR_STOP=1`, {
+        input: query,
+        encoding: "utf8",
+    }).trim();
+}
+
+/** 지난주 월요일 날짜 문자열 (YYYY-MM-DD) */
+export function lastMondayKey() {
+    const d = new Date();
+    d.setDate(d.getDate() - todayIndex() - 7);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
